@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <LegalSection title="1. 처리하는 개인정보와 이용 목적">
       <p>모노셜은 계정과 프로필 관리, 게시물 작성과 표시, 댓글 및 팔로우 등 소셜 기능 제공, 이용 문의 대응을 위해 이용자가 입력하거나 서비스를 이용하는 과정에서 생성되는 정보를 처리할 수 있습니다.</p>
       <ul><li><b>프로필 및 계정</b> 핸들, 자기소개, 프로필 사진, 계정 식별 정보</li><li><b>게시물 및 소셜 활동</b> 사진, 글, 댓글, 반응, 팔로우 관계와 공개 범위 설정</li><li><b>문의</b> 이용자가 이메일로 보내는 문의 내용과 회신 주소</li><li><b>서비스 이용 기록</b> 접속 시각, IP 주소, 기기·앱 환경 정보 등 서버 운영 과정에서 생성될 수 있는 기록</li></ul>
-      <p>댓글 추천 기능을 직접 실행하면 추천 생성을 위해 입력한 게시물 문구(앱 코드 기준 최대 1,200자)가 Cloudflare Workers AI로 전송됩니다. 별도 자체 운영 서버는 두지 않는 것으로 안내받았습니다. Qwen 2.5 3B 계열을 사용할 예정이라고 전달받았으나, Cloudflare Workers AI 공식 카탈로그에서 해당 3B 모델 ID를 확인하지 못했습니다. 실제 배포 모델 ID를 확정한 뒤 이 방침을 갱신합니다.</p>
+      <p>댓글 추천 기능을 직접 실행하면 추천 생성을 위해 입력한 게시물 문구(앱 코드 기준 최대 1,200자)가 Cloudflare Workers AI로 전송됩니다. 별도 자체 운영 서버 대신 Cloudflare Worker를 사용합니다. 현재 활성 배포 코드에서 확인한 Worker 주소는 monocial-comment-ai.dev-jcahn.workers.dev이며, 호출 모델 ID는 @cf/google/gemma-4-26b-a4b-it입니다.</p>
       <p>Cloudflare는 표준 추론 요청에서 입력·출력을 응답 처리에 필요한 기간이 지난 뒤 보유하지 않는다고 안내하며, 운영·보안·청구 목적의 일부 메타데이터는 별도로 처리될 수 있습니다. 자세한 내용은 <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/" target="_blank" rel="noreferrer">Cloudflare Workers AI 데이터 안내</a>를 확인해 주세요.</p>
     </LegalSection>
     <LegalSection title="2. 보유 및 이용 기간">
@@ -38,6 +38,6 @@ export default function PrivacyPage() {
     <LegalSection title="8. 개인정보 보호 문의">
       <p>개인정보 관련 문의와 권리 행사는 <a href="mailto:dev.jcahn@gmail.com">dev.jcahn@gmail.com</a>으로 연락해 주세요.</p>
     </LegalSection>
-    <p className="legal-note">이 페이지는 현재 확인 가능한 앱 코드와 서비스 정보를 바탕으로 작성한 초안입니다. AdMob SDK 버전과 동의 화면, Google·Cloudflare의 계약 법인과 국외 이전 세부사항, 각 정보의 보유 기간, 운영 주체의 법적 명칭은 실제 배포 전에 확인해 갱신해야 합니다. Qwen 2.5 3B는 전달받은 후보 모델명이며, Cloudflare Workers AI 공식 카탈로그에서 같은 모델 ID를 확인하지 못했습니다.</p>
+    <p className="legal-note">이 페이지는 현재 확인 가능한 앱 코드와 서비스 정보를 바탕으로 작성한 초안입니다. AdMob SDK 버전과 동의 화면, Google·Cloudflare의 계약 법인과 국외 이전 세부사항, 각 정보의 보유 기간, 운영 주체의 법적 명칭은 실제 배포 전에 확인해 갱신해야 합니다. Cloudflare Worker의 모델 ID는 현재 활성 배포 코드 기준으로 기재했습니다. 향후 모델이나 도메인을 변경하면 이 방침도 함께 갱신합니다.</p>
   </LegalShell>;
 }
